@@ -28,6 +28,10 @@ final class Incident {
         date.formatted(.relative(presentation: .numeric, unitsStyle: .abbreviated))
     }
 
+    var vehicleType: VehicleType {
+        TransitLine.vehicleType(forLine: line)
+    }
+
     var vehicleLabel: String {
         vehicleNumber.isEmpty ? "Linia \(line)" : "Linia \(line) (\(vehicleNumber))"
     }

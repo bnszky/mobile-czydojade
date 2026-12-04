@@ -66,11 +66,14 @@ struct IncidentFormView: View {
 
     private var vehicleSection: some View {
         Section("Pojazd") {
-            LabeledContent("Linia") {
-                TextField("np. 23", text: $viewModel.line)
-                    .multilineTextAlignment(.trailing)
-                    .textInputAutocapitalization(.characters)
-                    .autocorrectionDisabled()
+            NavigationLink {
+                LinePickerView(
+                    isSelected: { $0.name == viewModel.line },
+                    onSelect: { viewModel.line = $0.name },
+                    closesOnSelect: true
+                )
+            } label: {
+                LabeledContent("Linia", value: viewModel.lineSummary)
             }
             LabeledContent("Numer pojazdu") {
                 TextField("np. 3312 (opcjonalnie)", text: $viewModel.vehicleNumber)

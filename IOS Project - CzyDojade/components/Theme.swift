@@ -22,6 +22,8 @@ enum Theme {
         static let categoryIconLarge: CGFloat = 30
         static let toolbarButton: CGFloat = 44
         static let searchField: CGFloat = 40
+        static let lineTileMinWidth: CGFloat = 56
+        static let lineTileHeight: CGFloat = 44
     }
 
     enum Ratio {
@@ -64,6 +66,8 @@ enum Theme {
         static let chips: CGFloat = 8
         static let chipHorizontal: CGFloat = 12
         static let chipVertical: CGFloat = 6
+        static let lineGrid: CGFloat = 8
+        static let lineSections: CGFloat = 24
     }
 
     enum Insets {
@@ -78,6 +82,7 @@ enum Theme {
         static let card: CGFloat = 28
         static let formMedia: CGFloat = 12
         static let lineBadge: CGFloat = 6
+        static let lineTile: CGFloat = 10
     }
 
     enum Shadow {

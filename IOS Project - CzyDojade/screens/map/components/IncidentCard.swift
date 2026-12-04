@@ -23,7 +23,8 @@ struct IncidentCard: View {
         IncidentPhoto(incident: incident)
             .frame(height: Theme.Size.cardImageHeight)
             .overlay(alignment: .topTrailing) {
-                InfoBadge(icon: "tram.fill", text: incident.vehicleLabel).padding(Theme.Spacing.cardOverlay)
+                InfoBadge(icon: incident.vehicleType.systemImage, text: incident.vehicleLabel)
+                    .padding(Theme.Spacing.cardOverlay)
             }
     }
 

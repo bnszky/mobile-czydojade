@@ -16,6 +16,7 @@ struct IncidentFilterView: View {
         NavigationStack {
             Form {
                 categoriesSection
+                linesSection
                 timeSection
                 radiusSection
             }
@@ -59,6 +60,22 @@ struct IncidentFilterView: View {
             Text("Kategorie")
         } footer: {
             Text(viewModel.categoriesFooter)
+        }
+    }
+
+    private var linesSection: some View {
+        Section {
+            NavigationLink {
+                LinePickerView(
+                    isSelected: { viewModel.isSelected($0) },
+                    onSelect: { viewModel.toggle($0) }
+                )
+            } label: {
+                LabeledContent("Linie", value: viewModel.linesSummary)
+                    .lineLimit(1)
+            }
+        } footer: {
+            Text("Brak wyboru oznacza wszystkie linie.")
         }
     }
 

@@ -20,6 +20,7 @@ enum ActiveFilter: String, CaseIterable, Identifiable {
     case time
     case radius
     case categories
+    case lines
 
     var id: String { rawValue }
 }
@@ -94,6 +95,8 @@ final class IncidentListViewModel {
             return "Do \(IncidentFilter.distanceText(filter.radius))"
         case .categories:
             return "Kategorie: \(filter.categories.count)"
+        case .lines:
+            return "Linie: \(TransitLine.orderedNames(filter.lines).joined(separator: ", "))"
         }
     }
 
@@ -102,6 +105,7 @@ final class IncidentListViewModel {
         case .time:       filter.timeRange = nil
         case .radius:     filter.usesMyLocation = false
         case .categories: filter.categories = Set(IncidentCategory.allCases)
+        case .lines:      filter.lines = []
         }
     }
 
@@ -110,6 +114,7 @@ final class IncidentListViewModel {
         case .time:       return filter.timeRange != nil
         case .radius:     return filter.usesMyLocation
         case .categories: return !filter.hasAllCategories
+        case .lines:      return !filter.lines.isEmpty
         }
     }
 }

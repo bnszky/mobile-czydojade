@@ -42,7 +42,7 @@ struct IncidentRow: View {
 
     private var meta: some View {
         HStack(spacing: Theme.Spacing.rowMeta) {
-            Label(incident.line, systemImage: "tram.fill")
+            Label(incident.line, systemImage: incident.vehicleType.systemImage)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Theme.Colors.accent)
                 .padding(.horizontal, Theme.Spacing.badge)

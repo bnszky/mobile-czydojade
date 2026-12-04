@@ -22,12 +22,28 @@ final class IncidentFilterViewModel {
         }
     }
 
+    func isSelected(_ line: TransitLine) -> Bool {
+        draft.lines.contains(line.name)
+    }
+
+    func toggle(_ line: TransitLine) {
+        if isSelected(line) {
+            draft.lines.remove(line.name)
+        } else {
+            draft.lines.insert(line.name)
+        }
+    }
+
     func reset() {
         draft = IncidentFilter()
     }
 
     var categoriesFooter: String {
         "Wybrano \(draft.categories.count) z \(IncidentCategory.allCases.count) kategorii."
+    }
+
+    var linesSummary: String {
+        draft.lines.isEmpty ? "Wszystkie" : TransitLine.orderedNames(draft.lines).joined(separator: ", ")
     }
 
     var timeFooter: String {

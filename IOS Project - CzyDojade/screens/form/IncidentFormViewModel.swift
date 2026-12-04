@@ -78,6 +78,10 @@ final class IncidentFormViewModel {
 
     var hasImage: Bool { imageData != nil || imageURL != nil }
 
+    var lineSummary: String {
+        line.isEmpty ? "Wybierz" : line
+    }
+
     var isValid: Bool {
         !trimmed(line).isEmpty
         && !trimmed(location).isEmpty

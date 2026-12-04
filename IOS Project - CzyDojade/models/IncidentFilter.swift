@@ -46,6 +46,7 @@ struct IncidentFilter: Equatable {
     private static let metersPerKilometer: Double = 1_000
 
     var categories = Set(IncidentCategory.allCases)
+    var lines: Set<String> = []
     var timeRange: IncidentTimeRange? = .lastDay
     var customStart = Calendar.current.startOfDay(for: .now)
     var customEnd = Date.now
@@ -58,6 +59,7 @@ struct IncidentFilter: Equatable {
 
     func matches(_ incident: Incident, userLocation: CLLocation?, now: Date = .now) -> Bool {
         categories.contains(incident.category)
+        && (lines.isEmpty || lines.contains(incident.line))
         && matchesTime(incident.date, now: now)
         && matchesDistance(incident.coordinate, from: userLocation)
     }
