@@ -51,7 +51,6 @@ struct IncidentFilter: Equatable {
     var customStart = Calendar.current.startOfDay(for: .now)
     var customEnd = Date.now
     var radius = defaultRadius
-    var usesMyLocation = true
 
     var hasAllCategories: Bool {
         categories.count == IncidentCategory.allCases.count
@@ -76,7 +75,7 @@ struct IncidentFilter: Equatable {
     }
 
     private func matchesDistance(_ coordinate: CLLocationCoordinate2D, from userLocation: CLLocation?) -> Bool {
-        guard usesMyLocation, let userLocation else { return true }
+        guard let userLocation else { return true }
         let incidentLocation = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
         return incidentLocation.distance(from: userLocation) <= radius
     }

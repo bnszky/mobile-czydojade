@@ -5,10 +5,12 @@ struct IncidentFilterView: View {
     @State private var viewModel: IncidentFilterViewModel
     @Environment(\.dismiss) private var dismiss
 
+    let showsRadius: Bool
     let onApply: (IncidentFilter) -> Void
 
-    init(filter: IncidentFilter, onApply: @escaping (IncidentFilter) -> Void) {
+    init(filter: IncidentFilter, showsRadius: Bool, onApply: @escaping (IncidentFilter) -> Void) {
         _viewModel = State(initialValue: IncidentFilterViewModel(filter: filter))
+        self.showsRadius = showsRadius
         self.onApply = onApply
     }
 
@@ -18,7 +20,9 @@ struct IncidentFilterView: View {
                 categoriesSection
                 linesSection
                 timeSection
-                radiusSection
+                if showsRadius {
+                    radiusSection
+                }
             }
             .navigationTitle("Filtry")
             .navigationBarTitleDisplayMode(.inline)
@@ -74,13 +78,11 @@ struct IncidentFilterView: View {
                 LabeledContent("Linie", value: viewModel.linesSummary)
                     .lineLimit(1)
             }
-        } footer: {
-            Text("Brak wyboru oznacza wszystkie linie.")
         }
     }
 
     private var timeSection: some View {
-        Section {
+        Section("Kiedy") {
             Picker("Kiedy", selection: $viewModel.draft.timeRange) {
                 ForEach(IncidentTimeRange.allCases) { range in
                     Text(range.title).tag(Optional(range))
@@ -92,10 +94,6 @@ struct IncidentFilterView: View {
                 DatePicker("Od", selection: $viewModel.draft.customStart, displayedComponents: .date)
                 DatePicker("Do", selection: $viewModel.draft.customEnd, in: viewModel.draft.customStart..., displayedComponents: .date)
             }
-        } header: {
-            Text("Kiedy")
-        } footer: {
-            Text(viewModel.timeFooter)
         }
     }
 
@@ -120,13 +118,10 @@ struct IncidentFilterView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }
-            .disabled(!viewModel.draft.usesMyLocation)
-
-            Toggle("Od mojej lokalizacji", isOn: $viewModel.draft.usesMyLocation)
         }
     }
 }
 
 #Preview {
-    IncidentFilterView(filter: IncidentFilter(), onApply: { _ in })
+    IncidentFilterView(filter: IncidentFilter(), showsRadius: true, onApply: { _ in })
 }

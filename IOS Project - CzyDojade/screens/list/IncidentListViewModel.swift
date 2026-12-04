@@ -18,7 +18,6 @@ struct IncidentDaySection: Identifiable {
 
 enum ActiveFilter: String, CaseIterable, Identifiable {
     case time
-    case radius
     case categories
     case lines
 
@@ -34,6 +33,7 @@ final class IncidentListViewModel {
     var filter = IncidentFilter()
     var isFilterSheetPresented = false
     private(set) var locationName: String?
+    private(set) var hasUserLocation = false
 
     @ObservationIgnored private var lastGeocodedLocation: CLLocation?
 
@@ -64,12 +64,13 @@ final class IncidentListViewModel {
     // MARK: - Subtitle
 
     var subtitle: String {
+        guard hasUserLocation else { return "Brak dostępu do lokalizacji" }
         let place = locationName ?? "Twoja lokalizacja"
-        guard filter.usesMyLocation else { return place }
         return "\(place) · w promieniu \(IncidentFilter.distanceText(filter.radius))"
     }
 
     func updateLocationName(for location: CLLocation?) async {
+        hasUserLocation = location != nil
         guard let location else { return }
         if let lastGeocodedLocation,
            location.distance(from: lastGeocodedLocation) < Self.addressRefreshDistance {
@@ -91,8 +92,6 @@ final class IncidentListViewModel {
         switch activeFilter {
         case .time:
             return filter.timeRange?.chipTitle ?? ""
-        case .radius:
-            return "Do \(IncidentFilter.distanceText(filter.radius))"
         case .categories:
             return "Kategorie: \(filter.categories.count)"
         case .lines:
@@ -103,7 +102,6 @@ final class IncidentListViewModel {
     func clear(_ activeFilter: ActiveFilter) {
         switch activeFilter {
         case .time:       filter.timeRange = nil
-        case .radius:     filter.usesMyLocation = false
         case .categories: filter.categories = Set(IncidentCategory.allCases)
         case .lines:      filter.lines = []
         }
@@ -112,7 +110,6 @@ final class IncidentListViewModel {
     private func isActive(_ activeFilter: ActiveFilter) -> Bool {
         switch activeFilter {
         case .time:       return filter.timeRange != nil
-        case .radius:     return filter.usesMyLocation
         case .categories: return !filter.hasAllCategories
         case .lines:      return !filter.lines.isEmpty
         }

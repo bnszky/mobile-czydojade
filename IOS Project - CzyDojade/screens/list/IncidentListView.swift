@@ -27,7 +27,9 @@ struct IncidentListView: View {
             await viewModel.updateLocationName(for: userLocation)
         }
         .sheet(isPresented: $viewModel.isFilterSheetPresented) {
-            IncidentFilterView(filter: viewModel.filter) { viewModel.filter = $0 }
+            IncidentFilterView(filter: viewModel.filter, showsRadius: userLocation != nil) {
+                viewModel.filter = $0
+            }
         }
     }
 
