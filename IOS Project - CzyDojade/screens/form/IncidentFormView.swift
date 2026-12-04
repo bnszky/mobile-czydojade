@@ -49,6 +49,11 @@ struct IncidentFormView: View {
                         dismiss()
                     }
                     .disabled(!viewModel.isValid)
+                    .accessibilityHint(
+                        viewModel.isValid
+                            ? "Zapisuje zgłoszenie i zamyka formularz"
+                            : "Uzupełnij linię, adres i opis, aby zapisać"
+                    )
                 }
             }
             .confirmationDialog(
@@ -60,6 +65,7 @@ struct IncidentFormView: View {
                     viewModel.delete(in: context)
                     dismiss()
                 }
+                .accessibilityHint("Pyta o potwierdzenie przed usunięciem")
             }
         }
     }
@@ -80,6 +86,7 @@ struct IncidentFormView: View {
                     .multilineTextAlignment(.trailing)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+                    .accessibilityLabel("Numer pojazdu")
             }
         }
     }
@@ -89,6 +96,8 @@ struct IncidentFormView: View {
             LabeledContent("Adres") {
                 TextField("Uzupełnia się z mapy", text: $viewModel.location, axis: .vertical)
                     .multilineTextAlignment(.trailing)
+                    .accessibilityLabel("Adres")
+                    .accessibilityHint("Uzupełnia się po dotknięciu mapy, możesz też wpisać ręcznie")
             }
 
             MapReader { proxy in
@@ -112,6 +121,10 @@ struct IncidentFormView: View {
                 }
             }
             .frame(height: Theme.Size.cardImageHeight)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Mapa z pinezką zgłoszenia")
+            .accessibilityValue(viewModel.location.isEmpty ? "Adres nieustalony" : viewModel.location)
+            .accessibilityHint("Adres możesz wpisać w polu Adres powyżej")
             .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.formMedia, style: .continuous))
             .listRowInsets(Theme.Insets.formMedia)
         } header: {
@@ -140,6 +153,9 @@ struct IncidentFormView: View {
                     }
                     .foregroundStyle(.secondary)
                 }
+                .accessibilityLabel("Kategoria")
+                .accessibilityValue(viewModel.category.title)
+                .accessibilityHint("Otwiera listę kategorii")
             }
             TextField("Opis", text: $viewModel.details, axis: .vertical)
                 .lineLimit(2...4)
@@ -157,6 +173,9 @@ struct IncidentFormView: View {
                     .frame(height: Theme.Size.formImagePreviewHeight)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.formMedia, style: .continuous))
                     .listRowInsets(Theme.Insets.formMedia)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Wybrane zdjęcie zgłoszenia")
+                    .accessibilityAddTraits(.isImage)
             }
 
             PhotosPicker(selection: $viewModel.photoSelection, matching: .images) {

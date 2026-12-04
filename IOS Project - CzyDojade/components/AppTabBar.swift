@@ -12,9 +12,9 @@ struct AppTabBar: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 0) {
-            tabItem(.map, icon: "map", title: "Mapa")
+            tabItem(.map, icon: "map", title: "Mapa", hint: "Pokazuje zgłoszenia na mapie")
             addButton
-            tabItem(.list, icon: "list.bullet", title: "Lista")
+            tabItem(.list, icon: "list.bullet", title: "Lista", hint: "Pokazuje zgłoszenia jako listę")
         }
         .padding(.horizontal, Theme.Spacing.tabBarHorizontal)
         .padding(.vertical, Theme.Spacing.tabBarVertical)
@@ -22,7 +22,7 @@ struct AppTabBar: View {
         .padding(.horizontal, Theme.Spacing.tabBarOuter)
     }
 
-    private func tabItem(_ tab: AppTab, icon: String, title: String) -> some View {
+    private func tabItem(_ tab: AppTab, icon: String, title: String, hint: String) -> some View {
         Button {
             selection = tab
         } label: {
@@ -37,6 +37,9 @@ struct AppTabBar: View {
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityHint(hint)
+        .accessibilityAddTraits(selection == tab ? .isSelected : [])
     }
 
     private var addButton: some View {
@@ -57,9 +60,13 @@ struct AppTabBar: View {
             .buttonStyle(.plain)
             .padding(.vertical, -19)
             .offset(y: -22)
+            .accessibilityLabel("Dodaj zgłoszenie")
+            .accessibilityHint("Otwiera formularz nowego zgłoszenia")
+            .accessibilityIdentifier("addIncidentButton")
 
             Text("Dodaj")
                 .font(.system(size: Theme.FontSize.tabLabel))
+                .accessibilityHidden(true)
         }
         .foregroundStyle(.primary)
         .frame(maxWidth: .infinity)

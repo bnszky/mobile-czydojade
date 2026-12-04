@@ -29,6 +29,8 @@ struct MapScreenView: View {
                     ) {
                         viewModel.selectedID = incident.id
                     }
+                    .accessibilityLabel(incident.accessibilitySummary)
+                    .accessibilityValue(incident.accessibilityDetails)
                 }
             }
         }
@@ -69,6 +71,7 @@ struct MapScreenView: View {
         VStack(alignment: .trailing, spacing: Theme.Spacing.mapBottomStack) {
             if tab == .map {
                 MapControlButtons(
+                    showsSatellite: showSatellite,
                     onLocate: { locateUser() },
                     onToggleLayers: { showSatellite.toggle() }
                 )

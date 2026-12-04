@@ -16,7 +16,8 @@ struct LandingView: View {
                         .font(.system(size: 40, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
                         .shadow(color: .black.opacity(0.35), radius: 6, x: 0, y: 3)
- 
+                        .accessibilityAddTraits(.isHeader)
+                    
                     Text(viewModel.description)
                         .font(.system(size: 18, weight: .medium))
                         .foregroundStyle(.white.opacity(0.95))
@@ -40,6 +41,7 @@ struct LandingView: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 40)
                 .padding(.bottom, 60)
+                .accessibilityHint("Otwiera mapę zgłoszeń")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
@@ -66,6 +68,7 @@ struct LandingView: View {
                     )
                 }
                 .ignoresSafeArea()
+                .accessibilityHidden(true)
             }
         }
     }

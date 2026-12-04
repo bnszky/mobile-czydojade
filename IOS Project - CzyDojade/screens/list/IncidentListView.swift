@@ -43,6 +43,7 @@ struct IncidentListView: View {
             VStack(alignment: .leading, spacing: Theme.Spacing.rowText) {
                 Text("Zgłoszenia")
                     .font(.largeTitle.bold())
+                    .accessibilityAddTraits(.isHeader)
                 Text(viewModel.subtitle)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -68,6 +69,12 @@ struct IncidentListView: View {
                 .background(Theme.Colors.surface, in: Circle())
         }
         .accessibilityLabel("Filtry")
+            .accessibilityValue(
+                viewModel.activeFilters.isEmpty
+                    ? "Brak aktywnych"
+                    : "Aktywne: \(viewModel.activeFilters.count)"
+            )
+            .accessibilityHint("Otwiera ustawienia filtrów")
     }
 
     private var activeFiltersRow: some View {
@@ -94,6 +101,9 @@ struct IncidentListView: View {
                             IncidentRow(incident: incident)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(incident.accessibilitySummary)
+                        .accessibilityValue(incident.accessibilityDetails)
+                        .accessibilityHint("Otwiera edycję zgłoszenia")
                     }
                 }
             }

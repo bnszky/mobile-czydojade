@@ -2,13 +2,19 @@ import SwiftUI
 
 struct MapControlButtons: View {
 
+    let showsSatellite: Bool
     let onLocate: () -> Void
     let onToggleLayers: () -> Void
 
     var body: some View {
         VStack(spacing: Theme.Spacing.mapControls) {
             circleButton(systemName: "location.fill", action: onLocate)
+                .accessibilityLabel("Moja lokalizacja")
+                .accessibilityHint("Przesuwa mapę na Twoją pozycję")
             circleButton(systemName: "square.2.layers.3d", action: onToggleLayers)
+                .accessibilityLabel("Widok mapy")
+                .accessibilityValue(showsSatellite ? "Satelitarny" : "Standardowy")
+                .accessibilityHint("Przełącza między widokiem standardowym a satelitarnym")
         }
     }
 
