@@ -6,7 +6,7 @@ struct IncidentPhoto: View {
     let imageURL: URL?
 
     var body: some View {
-        Color.gray.opacity(Theme.Opacity.imagePlaceholder)
+        Theme.Colors.imagePlaceholder
             .overlay { content }
             .clipped()
     }
@@ -35,8 +35,9 @@ struct IncidentPhoto: View {
 
     private var placeholderIcon: some View {
         Image(systemName: "photo")
-            .font(.largeTitle)
-            .foregroundStyle(.secondary)
+            .font(Theme.Typography.placeholderIcon)
+            .foregroundStyle(Theme.Colors.textSecondary)
+            .accessibilityHidden(true)
     }
 }
 

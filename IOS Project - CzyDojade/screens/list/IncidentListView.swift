@@ -8,6 +8,8 @@ struct IncidentListView: View {
     let userLocation: CLLocation?
     let onSelect: (Incident) -> Void
 
+    @ScaledMetric(relativeTo: .body) private var filterButtonSize = Theme.Size.toolbarButton
+
     var body: some View {
         let sections = viewModel.sections(from: incidents, userLocation: userLocation)
 
@@ -42,11 +44,11 @@ struct IncidentListView: View {
 
             VStack(alignment: .leading, spacing: Theme.Spacing.rowText) {
                 Text("Zgłoszenia")
-                    .font(.largeTitle.bold())
+                    .font(Theme.Typography.screenTitle)
                     .accessibilityAddTraits(.isHeader)
                 Text(viewModel.subtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(Theme.Typography.subtitle)
+                    .foregroundStyle(Theme.Colors.textSecondary)
             }
 
             SearchField(placeholder: "Adres, linia lub numer pojazdu", text: $viewModel.searchText)
@@ -63,18 +65,18 @@ struct IncidentListView: View {
             viewModel.isFilterSheetPresented = true
         } label: {
             Image(systemName: "line.3.horizontal.decrease")
-                .font(.system(size: Theme.FontSize.toolbarIcon, weight: .semibold))
+                .font(Theme.Typography.toolbarIcon)
                 .foregroundStyle(Theme.Colors.accent)
-                .frame(width: Theme.Size.toolbarButton, height: Theme.Size.toolbarButton)
+                .frame(width: filterButtonSize, height: filterButtonSize)
                 .background(Theme.Colors.surface, in: Circle())
         }
         .accessibilityLabel("Filtry")
-            .accessibilityValue(
-                viewModel.activeFilters.isEmpty
-                    ? "Brak aktywnych"
-                    : "Aktywne: \(viewModel.activeFilters.count)"
-            )
-            .accessibilityHint("Otwiera ustawienia filtrów")
+        .accessibilityValue(
+            viewModel.activeFilters.isEmpty
+                ? "Brak aktywnych"
+                : "Aktywne: \(viewModel.activeFilters.count)"
+        )
+        .accessibilityHint("Otwiera ustawienia filtrów")
     }
 
     private var activeFiltersRow: some View {

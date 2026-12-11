@@ -7,10 +7,11 @@ struct LinePickerView: View {
     var closesOnSelect = false
 
     @Environment(\.dismiss) private var dismiss
+    @ScaledMetric(relativeTo: .headline) private var tileMinWidth = Theme.Size.lineTileMinWidth
 
-    private let columns = [
-        GridItem(.adaptive(minimum: Theme.Size.lineTileMinWidth), spacing: Theme.Spacing.lineGrid)
-    ]
+    private var columns: [GridItem] {
+        [GridItem(.adaptive(minimum: tileMinWidth), spacing: Theme.Spacing.lineGrid)]
+    }
 
     var body: some View {
         ScrollView {
@@ -29,8 +30,9 @@ struct LinePickerView: View {
     private func section(for vehicleType: VehicleType) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.lineGrid) {
             Label(vehicleType.title, systemImage: vehicleType.systemImage)
-                .font(.headline)
-                .foregroundStyle(.secondary)
+                .font(Theme.Typography.sectionTitle)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .accessibilityAddTraits(.isHeader)
 
             LazyVGrid(columns: columns, spacing: Theme.Spacing.lineGrid) {
                 ForEach(TransitLine.lines(of: vehicleType)) { line in

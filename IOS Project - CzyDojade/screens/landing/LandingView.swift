@@ -1,53 +1,55 @@
 import SwiftUI
- 
+
 struct LandingView: View {
- 
+
     @State private var viewModel = LandingViewModel()
- 
-    private let baseColor = Color(red: 0.05, green: 0.08, blue: 0.25)
- 
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 Spacer()
- 
-                VStack(spacing: 12) {
+
+                VStack(spacing: Theme.Spacing.heroText) {
                     Text(viewModel.title)
-                        .font(.system(size: 40, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
-                        .shadow(color: .black.opacity(0.35), radius: 6, x: 0, y: 3)
+                        .font(Theme.Typography.heroTitle)
+                        .foregroundStyle(Theme.Colors.onImage)
                         .accessibilityAddTraits(.isHeader)
-                    
+
                     Text(viewModel.description)
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.95))
-                        .multilineTextAlignment(.center)
-                        .shadow(color: .black.opacity(0.3), radius: 4, x: 0, y: 2)
+                        .font(Theme.Typography.heroSubtitle)
+                        .foregroundStyle(Theme.Colors.onImage.opacity(Theme.Opacity.heroSubtitle))
                 }
-                .padding(.horizontal, 64)
- 
+                .multilineTextAlignment(.center)
+                .shadow(
+                    color: Theme.Colors.shadow.opacity(Theme.Shadow.textOpacity),
+                    radius: Theme.Shadow.textRadius,
+                    x: 0,
+                    y: Theme.Shadow.y
+                )
+                .padding(.horizontal, Theme.Spacing.heroTextHorizontal)
+
                 NavigationLink {
                     MapScreenView()
                 } label: {
                     Text(viewModel.buttonTitle)
-                        .font(.headline)
+                        .font(Theme.Typography.button)
                         .frame(maxWidth: .infinity)
                         .foregroundStyle(Theme.Colors.onAccent)
-                        .padding(.vertical, 6)
+                        .padding(.vertical, Theme.Spacing.buttonVertical)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .tint(Theme.Colors.accent)
-                .padding(.horizontal, 24)
-                .padding(.top, 40)
-                .padding(.bottom, 60)
+                .padding(.horizontal, Theme.Spacing.heroButtonHorizontal)
+                .padding(.top, Theme.Spacing.heroButtonTop)
+                .padding(.bottom, Theme.Spacing.heroButtonBottom)
                 .accessibilityHint("Otwiera mapę zgłoszeń")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
                 ZStack {
-                    baseColor
- 
+                    Theme.Colors.heroOverlay
+
                     AsyncImage(url: viewModel.imageURL) { phase in
                         switch phase {
                         case .success(let image):
@@ -57,12 +59,15 @@ struct LandingView: View {
                         case .failure:
                             Color.clear
                         default:
-                            ProgressView().tint(.white)
+                            ProgressView().tint(Theme.Colors.onImage)
                         }
                     }
- 
+
                     LinearGradient(
-                        colors: [baseColor.opacity(0.55), baseColor.opacity(0.8)],
+                        colors: [
+                            Theme.Colors.heroOverlay.opacity(Theme.Opacity.heroOverlayTop),
+                            Theme.Colors.heroOverlay.opacity(Theme.Opacity.heroOverlayBottom)
+                        ],
                         startPoint: .top,
                         endPoint: .bottom
                     )
@@ -73,7 +78,7 @@ struct LandingView: View {
         }
     }
 }
- 
+
 #Preview {
     LandingView()
 }

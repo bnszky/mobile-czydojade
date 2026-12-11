@@ -10,15 +10,19 @@ struct FilterChip: View {
             HStack(spacing: Theme.Spacing.rowText) {
                 Text(title)
                 Image(systemName: "xmark")
-                    .font(.caption.weight(.bold))
+                    .font(Theme.Typography.chipIcon)
+                    .accessibilityHidden(true)
             }
-            .font(.subheadline.weight(.medium))
+            .font(Theme.Typography.chip)
             .foregroundStyle(Theme.Colors.accent)
             .padding(.horizontal, Theme.Spacing.chipHorizontal)
             .padding(.vertical, Theme.Spacing.chipVertical)
             .background(Theme.Colors.accentSoft, in: Capsule())
+            .frame(minHeight: Theme.Size.minTouchTarget)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title)
         .accessibilityHint("Usuwa filtr")
     }
 }

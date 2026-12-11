@@ -9,10 +9,11 @@ struct InfoBadge: View {
         HStack(spacing: Theme.Spacing.badge) {
             Image(systemName: icon)
                 .foregroundStyle(tint == nil ? Theme.Colors.accent : Theme.Colors.onAccent)
+                .accessibilityHidden(true)
             Text(text)
         }
-        .font(.system(size: Theme.FontSize.badge, weight: .medium))
-        .foregroundStyle(tint == nil ? Theme.Colors.badgeText : Theme.Colors.onAccent)
+        .font(Theme.Typography.badge)
+        .foregroundStyle(tint == nil ? Theme.Colors.textPrimary : Theme.Colors.onAccent)
         .padding(.horizontal, Theme.Spacing.badgeHorizontal)
         .padding(.vertical, Theme.Spacing.badgeVertical)
         .background(tint ?? Theme.Colors.surface, in: Capsule())
@@ -22,8 +23,8 @@ struct InfoBadge: View {
 #Preview {
     VStack(spacing: Theme.Spacing.carousel) {
         InfoBadge(icon: "tram.fill", text: "Linia 23")
-        InfoBadge(icon: "nosign", text: "Blokada", tint: .orange)
+        InfoBadge(icon: "nosign", text: "Blokada", tint: IncidentCategory.blockage.color)
     }
     .padding()
-    .background(Color.gray)
+    .background(Theme.Colors.screenBackground)
 }

@@ -6,20 +6,29 @@ struct IncidentMarker: View {
     let isSelected: Bool
     let onTap: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        Button(action: onTap){
+        Button(action: onTap) {
             Image(systemName: category.systemImage)
-                .font(.system(size: Theme.Size.markerIcon))
-                .foregroundStyle(.white)
+                .font(Theme.Typography.markerIcon)
+                .foregroundStyle(Theme.Colors.onAccent)
                 .padding(Theme.Size.markerPadding)
                 .background(category.color, in: Circle())
-                .overlay(Circle().stroke(.white, lineWidth: isSelected ? 3 : 0))
-                .scaleEffect(isSelected ? 1.2 : 1)
-                .shadow(radius: 3)
-                .animation(.spring(duration: 0.25), value: isSelected)
-                .onTapGesture(perform: onTap)
+                .overlay(
+                    Circle().stroke(
+                        Theme.Colors.markerRing,
+                        lineWidth: isSelected ? Theme.Border.selectedMarker : 0
+                    )
+                )
+                .scaleEffect(isSelected ? Theme.Scale.selectedMarker : 1)
+                .shadow(radius: Theme.Shadow.markerRadius)
+                .animation(reduceMotion ? nil : Theme.Motion.selection, value: isSelected)
+                .frame(minWidth: Theme.Size.minTouchTarget, minHeight: Theme.Size.minTouchTarget)
+                .contentShape(Circle())
         }
         .buttonStyle(.plain)
+        .dynamicTypeSize(...Theme.TypeSizeLimit.mapOverlay)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityHint("Pokazuje szczegóły zgłoszenia w karuzeli")
     }

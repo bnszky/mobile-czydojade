@@ -19,6 +19,8 @@ enum IncidentFormMode: Identifiable {
 @Observable
 final class IncidentFormViewModel {
 
+    static let mapSpan = MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
+
     let mode: IncidentFormMode
     private let existing: Incident?
     private let resolvesAddressOnAppear: Bool

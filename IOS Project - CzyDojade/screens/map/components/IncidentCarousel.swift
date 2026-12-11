@@ -6,6 +6,8 @@ struct IncidentCarousel: View {
     @Binding var selectedID: Incident.ID?
     let onEdit: (Incident) -> Void
 
+    @ScaledMetric(relativeTo: .body) private var detailsHeight = Theme.Size.carouselDetails
+
     var body: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: Theme.Spacing.carousel) {
@@ -15,16 +17,16 @@ struct IncidentCarousel: View {
             }
             .scrollTargetLayout()
         }
-        .contentMargins(.horizontal, 20, for: .scrollContent)
+        .contentMargins(.horizontal, Theme.Spacing.carouselInset, for: .scrollContent)
         .scrollTargetBehavior(.viewAligned)
         .scrollPosition(id: $selectedID)
         .scrollIndicators(.hidden)
-        .frame(height: 300)
+        .frame(height: Theme.Size.cardImageHeight + detailsHeight)
+        .dynamicTypeSize(...Theme.TypeSizeLimit.carousel)
     }
 
     private func cardButton(for incident: Incident) -> some View {
-        let isSelected: Bool = selectedID == incident.id
-        let traits: AccessibilityTraits = isSelected ? .isSelected : []
+        let isSelected = selectedID == incident.id
 
         return Button {
             onEdit(incident)
@@ -32,10 +34,13 @@ struct IncidentCarousel: View {
             IncidentCard(incident: incident)
         }
         .buttonStyle(.plain)
-        .containerRelativeFrame(.horizontal) { length, _ in length - 40 }
+        .containerRelativeFrame(.horizontal) { length, _ in
+            length - 2 * Theme.Spacing.carouselInset
+        }
         .id(incident.id)
         .accessibilityLabel(incident.accessibilitySummary)
         .accessibilityValue(incident.accessibilityDetails)
         .accessibilityHint("Otwiera edycję zgłoszenia")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

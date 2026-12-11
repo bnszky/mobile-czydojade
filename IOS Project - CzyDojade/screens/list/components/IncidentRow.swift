@@ -4,6 +4,16 @@ struct IncidentRow: View {
 
     let incident: Incident
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isLargeText: Bool { dynamicTypeSize.isAccessibilitySize }
+
+    private var adaptiveLayout: AnyLayout {
+        isLargeText
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.rowText))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Theme.Spacing.rowMeta))
+    }
+
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.rowContent) {
             CategoryIcon(category: incident.category)
@@ -12,9 +22,9 @@ struct IncidentRow: View {
                 header
 
                 Text(incident.details)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .font(Theme.Typography.rowBody)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .lineLimit(isLargeText ? nil : 2)
 
                 meta
             }
@@ -24,26 +34,30 @@ struct IncidentRow: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(incident.location)
-                .font(.headline)
-                .lineLimit(1)
+            adaptiveLayout {
+                Text(incident.location)
+                    .font(Theme.Typography.rowTitle)
+                    .foregroundStyle(Theme.Colors.textPrimary)
+                    .lineLimit(isLargeText ? nil : 1)
 
-            Spacer()
+                if !isLargeText { Spacer() }
 
-            Text(incident.relativeTimeText)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                Text(incident.relativeTimeText)
+                    .font(Theme.Typography.meta)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+            }
 
             Image(systemName: "chevron.right")
-                .font(.footnote)
-                .foregroundStyle(.tertiary)
+                .font(Theme.Typography.disclosureIcon)
+                .foregroundStyle(Theme.Colors.decorative)
+                .accessibilityHidden(true)
         }
     }
 
     private var meta: some View {
-        HStack(spacing: Theme.Spacing.rowMeta) {
+        adaptiveLayout {
             Label(incident.line, systemImage: incident.vehicleType.systemImage)
-                .font(.footnote.weight(.semibold))
+                .font(Theme.Typography.metaEmphasis)
                 .foregroundStyle(Theme.Colors.accent)
                 .padding(.horizontal, Theme.Spacing.badge)
                 .padding(.vertical, Theme.Spacing.rowText)
@@ -58,9 +72,9 @@ struct IncidentRow: View {
 
             Text(incident.category.title)
         }
-        .font(.footnote)
-        .foregroundStyle(.secondary)
-        .lineLimit(1)
+        .font(Theme.Typography.meta)
+        .foregroundStyle(Theme.Colors.textSecondary)
+        .lineLimit(isLargeText ? nil : 1)
     }
 }
 

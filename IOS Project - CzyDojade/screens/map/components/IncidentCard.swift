@@ -9,10 +9,10 @@ struct IncidentCard: View {
             imageHeader
             detailsSection
         }
-        .background(.white)
+        .background(Theme.Colors.surface)
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
         .shadow(
-            color: .black.opacity(Theme.Shadow.cardOpacity),
+            color: Theme.Colors.shadow.opacity(Theme.Shadow.cardOpacity),
             radius: Theme.Shadow.cardRadius,
             x: 0,
             y: Theme.Shadow.cardY
@@ -31,18 +31,18 @@ struct IncidentCard: View {
     private var detailsSection: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.cardText) {
             Text(incident.location)
-                .font(.system(size: Theme.FontSize.cardTitle, weight: .semibold))
-                .foregroundStyle(.black)
+                .font(Theme.Typography.cardTitle)
+                .foregroundStyle(Theme.Colors.textPrimary)
 
             Text(incident.details)
-                .font(.system(size: Theme.FontSize.cardBody))
-                .foregroundStyle(.black.opacity(0.85))
+                .font(Theme.Typography.cardBody)
+                .foregroundStyle(Theme.Colors.textSecondary)
                 .lineLimit(2)
 
-            HStack(spacing: 10) {
+            HStack(spacing: Theme.Spacing.cardMeta) {
                 Text(incident.timeText)
-                    .font(.system(size: Theme.FontSize.cardBody))
-                    .foregroundStyle(.black.opacity(0.8))
+                    .font(Theme.Typography.cardBody)
+                    .foregroundStyle(Theme.Colors.textSecondary)
 
                 InfoBadge(
                     icon: incident.category.systemImage,

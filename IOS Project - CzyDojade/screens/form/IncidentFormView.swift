@@ -2,6 +2,7 @@ import SwiftUI
 import MapKit
 import PhotosUI
 import SwiftData
+import Accessibility
 
 struct IncidentFormView: View {
 
@@ -46,6 +47,7 @@ struct IncidentFormView: View {
                     Button("Zapisz") {
                         let saved = viewModel.save(in: context)
                         onSave(saved)
+                        announce(viewModel.isEditing ? "Zapisano zmiany" : "Dodano zgłoszenie")
                         dismiss()
                     }
                     .disabled(!viewModel.isValid)
@@ -63,6 +65,7 @@ struct IncidentFormView: View {
             ) {
                 Button("Usuń", role: .destructive) {
                     viewModel.delete(in: context)
+                    announce("Usunięto zgłoszenie")
                     dismiss()
                 }
                 .accessibilityHint("Pyta o potwierdzenie przed usunięciem")
@@ -102,10 +105,7 @@ struct IncidentFormView: View {
 
             MapReader { proxy in
                 Map(initialPosition: .region(
-                    MKCoordinateRegion(
-                        center: viewModel.coordinate,
-                        span: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
-                    )
+                    MKCoordinateRegion(center: viewModel.coordinate, span: IncidentFormViewModel.mapSpan)
                 )) {
                     Marker(
                         viewModel.location.isEmpty ? "Zgłoszenie" : viewModel.location,
@@ -146,12 +146,12 @@ struct IncidentFormView: View {
                     }
                 } label: {
                     HStack(spacing: Theme.Spacing.rowMeta) {
-                        CategoryIcon(category: viewModel.category, size: Theme.Size.categoryIconMedium)
+                        CategoryIcon(category: viewModel.category)
                         Text(viewModel.category.title)
                         Image(systemName: "chevron.up.chevron.down")
-                            .font(.footnote)
+                            .font(Theme.Typography.disclosureIcon)
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.Colors.textSecondary)
                 }
                 .accessibilityLabel("Kategoria")
                 .accessibilityValue(viewModel.category.title)
@@ -194,13 +194,22 @@ struct IncidentFormView: View {
             Text("Zdjęcie (opcjonalne)")
         } footer: {
             if viewModel.photoLoadFailed {
-                Text("Nie udało się wczytać zdjęcia. Spróbuj wybrać inne.")
-                    .foregroundStyle(.red)
+                Text(Self.photoLoadErrorMessage)
+                    .foregroundStyle(Theme.Colors.error)
             }
         }
         .onChange(of: viewModel.photoSelection) {
             viewModel.loadSelectedPhoto()
         }
+        .onChange(of: viewModel.photoLoadFailed) { _, failed in
+            if failed { announce(Self.photoLoadErrorMessage) }
+        }
+    }
+
+    private static let photoLoadErrorMessage = "Nie udało się wczytać zdjęcia. Spróbuj wybrać inne."
+
+    private func announce(_ message: String) {
+        AccessibilityNotification.Announcement(message).post()
     }
 
     private var deleteSection: some View {

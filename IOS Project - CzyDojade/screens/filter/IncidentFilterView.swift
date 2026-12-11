@@ -49,16 +49,18 @@ struct IncidentFilterView: View {
                     viewModel.toggle(category)
                 } label: {
                     HStack(spacing: Theme.Spacing.rowContent) {
-                        CategoryIcon(category: category, size: Theme.Size.categoryIconMedium)
+                        CategoryIcon(category: category)
                         Text(category.title)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Theme.Colors.textPrimary)
                         Spacer()
                         if viewModel.isSelected(category) {
                             Image(systemName: "checkmark")
                                 .foregroundStyle(Theme.Colors.accent)
+                                .accessibilityHidden(true)
                         }
                     }
                 }
+                .accessibilityAddTraits(viewModel.isSelected(category) ? .isSelected : [])
             }
         } header: {
             Text("Kategorie")
@@ -110,13 +112,16 @@ struct IncidentFilterView: View {
                     in: IncidentFilter.radiusRange,
                     step: IncidentFilter.radiusStep
                 )
+                .accessibilityLabel("Promień")
+                .accessibilityValue(viewModel.radiusText)
                 HStack {
                     Text(viewModel.minRadiusText)
                     Spacer()
                     Text(viewModel.maxRadiusText)
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(Theme.Typography.caption)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .accessibilityHidden(true)
             }
         }
     }

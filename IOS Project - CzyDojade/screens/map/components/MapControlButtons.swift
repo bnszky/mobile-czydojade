@@ -6,6 +6,8 @@ struct MapControlButtons: View {
     let onLocate: () -> Void
     let onToggleLayers: () -> Void
 
+    @ScaledMetric(relativeTo: .title3) private var buttonSize = Theme.Size.mapControl
+
     var body: some View {
         VStack(spacing: Theme.Spacing.mapControls) {
             circleButton(systemName: "location.fill", action: onLocate)
@@ -16,21 +18,23 @@ struct MapControlButtons: View {
                 .accessibilityValue(showsSatellite ? "Satelitarny" : "Standardowy")
                 .accessibilityHint("Przełącza między widokiem standardowym a satelitarnym")
         }
+        .dynamicTypeSize(...Theme.TypeSizeLimit.mapOverlay)
     }
 
     private func circleButton(systemName: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: Theme.FontSize.mapControlIcon, weight: .medium))
-                .foregroundStyle(.blue)
-                .frame(width: Theme.Size.mapControl, height: Theme.Size.mapControl)
-                .background(.white, in: Circle())
+                .font(Theme.Typography.mapControlIcon)
+                .foregroundStyle(Theme.Colors.accent)
+                .frame(width: buttonSize, height: buttonSize)
+                .background(Theme.Colors.surface, in: Circle())
                 .shadow(
-                    color: .black.opacity(Theme.Shadow.lightOpacity),
+                    color: Theme.Colors.shadow.opacity(Theme.Shadow.lightOpacity),
                     radius: Theme.Shadow.lightRadius,
                     x: 0,
                     y: Theme.Shadow.y
                 )
         }
+        .accessibilityShowsLargeContentViewer()
     }
 }

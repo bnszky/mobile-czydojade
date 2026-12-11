@@ -2,17 +2,19 @@ import SwiftUI
 
 struct CategoryIcon: View {
     let category: IncidentCategory
-    var size: CGFloat = Theme.Size.categoryIconLarge
+
+    @ScaledMetric(relativeTo: .subheadline) private var size = Theme.Size.categoryIcon
 
     var body: some View {
         Image(systemName: category.systemImage)
-            .font(.system(size: size * Theme.Ratio.categoryGlyph, weight: .semibold))
+            .font(Theme.Typography.categoryGlyph)
             .foregroundStyle(Theme.Colors.onAccent)
             .frame(width: size, height: size)
             .background(
                 category.color,
                 in: RoundedRectangle(cornerRadius: size * Theme.Ratio.categoryCorner, style: .continuous)
             )
+            .accessibilityHidden(true)
     }
 }
 

@@ -5,10 +5,13 @@ struct SearchField: View {
     let placeholder: String
     @Binding var text: String
 
+    @ScaledMetric(relativeTo: .body) private var minHeight = Theme.Size.searchField
+
     var body: some View {
         HStack(spacing: Theme.Spacing.rowMeta) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .accessibilityHidden(true)
 
             TextField(placeholder, text: $text)
                 .autocorrectionDisabled()
@@ -19,13 +22,15 @@ struct SearchField: View {
                     text = ""
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                        .frame(minWidth: Theme.Size.minTouchTarget, minHeight: Theme.Size.minTouchTarget)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Wyczyść wyszukiwanie")
             }
         }
         .padding(.horizontal, Theme.Spacing.chipHorizontal)
-        .frame(height: Theme.Size.searchField)
+        .frame(minHeight: minHeight)
         .background(Theme.Colors.fieldBackground, in: Capsule())
     }
 }

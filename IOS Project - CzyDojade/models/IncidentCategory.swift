@@ -36,12 +36,12 @@ enum IncidentCategory: String, CaseIterable, Identifiable, Hashable, Codable {
 
     var color: Color {
         switch self {
-        case .breakdown:        return .red
-        case .blockage:         return .orange
-        case .delay:            return .purple
-        case .inspection:       return .blue
-        case .vehicleCondition: return .teal
-        case .other:            return .gray
+        case .breakdown:        return Theme.Colors.categoryBreakdown
+        case .blockage:         return Theme.Colors.categoryBlockage
+        case .delay:            return Theme.Colors.categoryDelay
+        case .inspection:       return Theme.Colors.categoryInspection
+        case .vehicleCondition: return Theme.Colors.categoryVehicleCondition
+        case .other:            return Theme.Colors.categoryOther
         }
     }
 }

@@ -7,6 +7,7 @@ struct MapScreenView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Incident.date, order: .reverse) private var incidents: [Incident]
     @AppStorage("didSeedIncidents") private var didSeed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var viewModel = MapViewModel()
     @State private var listViewModel = IncidentListViewModel()
@@ -109,26 +110,20 @@ struct MapScreenView: View {
             viewModel.location.start()
             return
         }
-        withAnimation(.easeInOut(duration: 0.5)) {
-            position = .region(
-                MKCoordinateRegion(
-                    center: coordinate,
-                    span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
-                )
-            )
+        withAnimation(cameraAnimation) {
+            position = .region(MKCoordinateRegion(center: coordinate, span: MapViewModel.userFocusSpan))
         }
     }
 
     private func focusOnSelected() {
         guard let incident = selectedIncident else { return }
-        withAnimation(.easeInOut(duration: 0.5)) {
-            position = .region(
-                MKCoordinateRegion(
-                    center: incident.coordinate,
-                    span: MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)
-                )
-            )
+        withAnimation(cameraAnimation) {
+            position = .region(MKCoordinateRegion(center: incident.coordinate, span: MapViewModel.incidentFocusSpan))
         }
+    }
+
+    private var cameraAnimation: Animation? {
+        reduceMotion ? nil : Theme.Motion.mapCamera
     }
 }
 
