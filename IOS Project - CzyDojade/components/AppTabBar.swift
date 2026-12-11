@@ -23,7 +23,6 @@ struct AppTabBar: View {
         .padding(.vertical, Theme.Spacing.tabBarVertical)
         .background(Theme.Colors.surface, in: Capsule())
         .padding(.horizontal, Theme.Spacing.tabBarOuter)
-        .dynamicTypeSize(...Theme.TypeSizeLimit.tabBar)
     }
 
     private func tabItem(_ tab: AppTab, icon: String, title: String, hint: String) -> some View {

@@ -4,6 +4,7 @@ struct IncidentFilterView: View {
 
     @State private var viewModel: IncidentFilterViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     let showsRadius: Bool
     let onApply: (IncidentFilter) -> Void
@@ -85,17 +86,32 @@ struct IncidentFilterView: View {
 
     private var timeSection: some View {
         Section("Kiedy") {
+            timeRangePicker
+
+            if viewModel.draft.timeRange == .custom {
+                DatePicker("Od", selection: $viewModel.draft.customStart, displayedComponents: .date)
+                DatePicker("Do", selection: $viewModel.draft.customEnd, in: viewModel.draft.customStart..., displayedComponents: .date)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var timeRangePicker: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            Picker("Kiedy", selection: $viewModel.draft.timeRange) {
+                ForEach(IncidentTimeRange.allCases) { range in
+                    Text(range.chipTitle).tag(Optional(range))
+                }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+        } else {
             Picker("Kiedy", selection: $viewModel.draft.timeRange) {
                 ForEach(IncidentTimeRange.allCases) { range in
                     Text(range.title).tag(Optional(range))
                 }
             }
             .pickerStyle(.segmented)
-
-            if viewModel.draft.timeRange == .custom {
-                DatePicker("Od", selection: $viewModel.draft.customStart, displayedComponents: .date)
-                DatePicker("Do", selection: $viewModel.draft.customEnd, in: viewModel.draft.customStart..., displayedComponents: .date)
-            }
         }
     }
 

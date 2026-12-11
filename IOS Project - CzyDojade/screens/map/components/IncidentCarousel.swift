@@ -22,7 +22,6 @@ struct IncidentCarousel: View {
         .scrollPosition(id: $selectedID)
         .scrollIndicators(.hidden)
         .frame(height: Theme.Size.cardImageHeight + detailsHeight)
-        .dynamicTypeSize(...Theme.TypeSizeLimit.carousel)
     }
 
     private func cardButton(for incident: Incident) -> some View {
@@ -35,7 +34,7 @@ struct IncidentCarousel: View {
         }
         .buttonStyle(.plain)
         .containerRelativeFrame(.horizontal) { length, _ in
-            length - 2 * Theme.Spacing.carouselInset
+            max(0, length - 2 * Theme.Spacing.carouselInset)
         }
         .id(incident.id)
         .accessibilityLabel(incident.accessibilitySummary)

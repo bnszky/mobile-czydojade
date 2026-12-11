@@ -18,7 +18,6 @@ struct MapControlButtons: View {
                 .accessibilityValue(showsSatellite ? "Satelitarny" : "Standardowy")
                 .accessibilityHint("Przełącza między widokiem standardowym a satelitarnym")
         }
-        .dynamicTypeSize(...Theme.TypeSizeLimit.mapOverlay)
     }
 
     private func circleButton(systemName: String, action: @escaping () -> Void) -> some View {

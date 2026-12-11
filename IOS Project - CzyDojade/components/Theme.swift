@@ -75,9 +75,7 @@ enum Theme {
     // MARK: - Dynamic Type limits
 
     enum TypeSizeLimit {
-        static let tabBar = DynamicTypeSize.xxxLarge
-        static let mapOverlay = DynamicTypeSize.xxxLarge
-        static let carousel = DynamicTypeSize.accessibility3
+        static let overlay = DynamicTypeSize.xxxLarge
     }
 
     // MARK: - Layout
@@ -92,8 +90,6 @@ enum Theme {
         static let formImagePreviewHeight: CGFloat = 200
         static let markerPadding: CGFloat = 8
         static let categoryIcon: CGFloat = 30
-        static let toolbarButton: CGFloat = 44
-        static let searchField: CGFloat = 44
         static let lineTileMinWidth: CGFloat = 56
         static let lineTileHeight: CGFloat = 44
     }
@@ -138,6 +134,8 @@ enum Theme {
         static let heroButtonTop: CGFloat = 40
         static let heroButtonBottom: CGFloat = 60
         static let buttonVertical: CGFloat = 6
+        static let fieldVertical: CGFloat = 8
+        static let iconButton: CGFloat = 10
     }
 
     enum Insets {

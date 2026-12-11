@@ -3,9 +3,14 @@ import SwiftUI
 struct SearchField: View {
 
     let placeholder: String
+    var compactPlaceholder = "Szukaj"
     @Binding var text: String
 
-    @ScaledMetric(relativeTo: .body) private var minHeight = Theme.Size.searchField
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var visiblePlaceholder: String {
+        dynamicTypeSize.isAccessibilitySize ? compactPlaceholder : placeholder
+    }
 
     var body: some View {
         HStack(spacing: Theme.Spacing.rowMeta) {
@@ -13,9 +18,11 @@ struct SearchField: View {
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .accessibilityHidden(true)
 
-            TextField(placeholder, text: $text)
+            TextField(visiblePlaceholder, text: $text)
+                .accessibilityLabel(placeholder)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
+                .padding(.vertical, Theme.Spacing.fieldVertical)
 
             if !text.isEmpty {
                 Button {
@@ -26,11 +33,12 @@ struct SearchField: View {
                         .frame(minWidth: Theme.Size.minTouchTarget, minHeight: Theme.Size.minTouchTarget)
                         .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .accessibilityLabel("Wyczyść wyszukiwanie")
             }
         }
         .padding(.horizontal, Theme.Spacing.chipHorizontal)
-        .frame(minHeight: minHeight)
+        .frame(minHeight: Theme.Size.minTouchTarget)
         .background(Theme.Colors.fieldBackground, in: Capsule())
     }
 }

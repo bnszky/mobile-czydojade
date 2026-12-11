@@ -8,18 +8,20 @@ struct IncidentListView: View {
     let userLocation: CLLocation?
     let onSelect: (Incident) -> Void
 
-    @ScaledMetric(relativeTo: .body) private var filterButtonSize = Theme.Size.toolbarButton
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var scrollsHeader: Bool { dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
         let sections = viewModel.sections(from: incidents, userLocation: userLocation)
 
         VStack(alignment: .leading, spacing: 0) {
-            header
+            if !scrollsHeader {
+                header
+            }
 
-            if incidents.isEmpty {
-                noIncidentsState
-            } else if sections.isEmpty {
-                noResultsState
+            if sections.isEmpty && !scrollsHeader {
+                emptyState
             } else {
                 list(sections)
             }
@@ -57,7 +59,7 @@ struct IncidentListView: View {
                 activeFiltersRow
             }
         }
-        .padding(.horizontal, Theme.Spacing.screenHorizontal)
+        .padding(.horizontal, scrollsHeader ? 0 : Theme.Spacing.screenHorizontal)
     }
 
     private var filterButton: some View {
@@ -67,9 +69,13 @@ struct IncidentListView: View {
             Image(systemName: "line.3.horizontal.decrease")
                 .font(Theme.Typography.toolbarIcon)
                 .foregroundStyle(Theme.Colors.accent)
-                .frame(width: filterButtonSize, height: filterButtonSize)
+                .padding(Theme.Spacing.iconButton)
+                .frame(minWidth: Theme.Size.minTouchTarget, minHeight: Theme.Size.minTouchTarget)
                 .background(Theme.Colors.surface, in: Circle())
+                .dynamicTypeSize(...Theme.TypeSizeLimit.overlay)
         }
+        .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel("Filtry")
         .accessibilityValue(
             viewModel.activeFilters.isEmpty
@@ -94,6 +100,15 @@ struct IncidentListView: View {
 
     private func list(_ sections: [IncidentDaySection]) -> some View {
         List {
+            if scrollsHeader {
+                header
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            }
+            if sections.isEmpty {
+                emptyState
+                    .listRowBackground(Color.clear)
+            }
             ForEach(sections) { section in
                 Section(section.title) {
                     ForEach(section.incidents) { incident in
@@ -113,6 +128,15 @@ struct IncidentListView: View {
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .scrollDismissesKeyboard(.immediately)
+    }
+
+    @ViewBuilder
+    private var emptyState: some View {
+        if incidents.isEmpty {
+            noIncidentsState
+        } else {
+            noResultsState
+        }
     }
 
     private var noIncidentsState: some View {

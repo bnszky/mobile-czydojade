@@ -28,7 +28,6 @@ struct IncidentMarker: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .dynamicTypeSize(...Theme.TypeSizeLimit.mapOverlay)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityHint("Pokazuje szczegóły zgłoszenia w karuzeli")
     }

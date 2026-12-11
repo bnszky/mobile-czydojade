@@ -30,6 +30,7 @@ struct MapScreenView: View {
                     ) {
                         viewModel.selectedID = incident.id
                     }
+                    .dynamicTypeSize(...Theme.TypeSizeLimit.overlay)
                     .accessibilityLabel(incident.accessibilitySummary)
                     .accessibilityValue(incident.accessibilityDetails)
                 }
@@ -88,6 +89,7 @@ struct MapScreenView: View {
             AppTabBar(selection: $tab, onAdd: { viewModel.startCreate() })
                 .padding(.top, Theme.Spacing.tabBarTop)
         }
+        .dynamicTypeSize(...Theme.TypeSizeLimit.overlay)
     }
 
     private func seedIfNeeded() {
